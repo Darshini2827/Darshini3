@@ -1,0 +1,143 @@
+// Simple JS for small UI niceties: typing effect, smooth scroll, contact form action
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Typing effect (simple)
+  const words = ['Frontend Developer', 'Web Designer', 'JavaScript Enthusiast', 'Problem Solver'];
+  const el = document.getElementById('type-target');
+  startTyping(words, el);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    });
+  });
+
+  // Menu toggle for small screens
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.background = 'rgba(0,0,0,0.16)';
+      navLinks.style.position = 'absolute';
+      navLinks.style.right = '16px';
+      navLinks.style.top = '64px';
+      navLinks.style.padding = '10px';
+      navLinks.style.borderRadius = '10px';
+    });
+  }
+});
+
+// Typing effect implementation (loops)
+function startTyping(words, container, typeSpeed = 80, pause = 1400) {
+  let w = 0, i = 0, deleting = false;
+  setInterval(() => {
+    const word = words[w];
+    if (!deleting) {
+      container.textContent = word.slice(0, i + 1);
+      i++;
+      if (i === word.length) {
+        deleting = true;
+        setTimeout(() => {}, pause);
+      }
+    } else {
+      container.textContent = word.slice(0, i - 1);
+      i--;
+      if (i === 0) {
+        deleting = false;
+        w = (w + 1) % words.length;
+      }
+    }
+  }, typeSpeed);
+}
+
+// Contact form: open mail client with form contents
+function handleContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+  // Opens user's default mail client
+  window.location.href = `mailto:dharshini7vpk@gmail.com?subject=${subject}&body=${body}`;
+}// Simple JS for small UI niceties: typing effect, smooth scroll, contact form action
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Typing effect (simple)
+  const words = ['Frontend Developer', 'Web Designer', 'JavaScript Enthusiast', 'Problem Solver'];
+  const el = document.getElementById('type-target');
+  startTyping(words, el);
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    });
+  });
+
+  // Menu toggle for small screens
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.background = 'rgba(0,0,0,0.16)';
+      navLinks.style.position = 'absolute';
+      navLinks.style.right = '16px';
+      navLinks.style.top = '64px';
+      navLinks.style.padding = '10px';
+      navLinks.style.borderRadius = '10px';
+    });
+  }
+});
+
+// Typing effect implementation (loops)
+function startTyping(words, container, typeSpeed = 80, pause = 1400) {
+  let w = 0, i = 0, deleting = false;
+  setInterval(() => {
+    const word = words[w];
+    if (!deleting) {
+      container.textContent = word.slice(0, i + 1);
+      i++;
+      if (i === word.length) {
+        deleting = true;
+        setTimeout(() => {}, pause);
+      }
+    } else {
+      container.textContent = word.slice(0, i - 1);
+      i--;
+      if (i === 0) {
+        deleting = false;
+        w = (w + 1) % words.length;
+      }
+    }
+  }, typeSpeed);
+}
+
+// Contact form: open mail client with form contents
+function handleContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+  // Opens user's default mail client
+  window.location.href = `mailto:dharshini7vpk@gmail.com?subject=${subject}&body=${body}`;
+}
